@@ -142,6 +142,25 @@ The program focuses on deploying, securing, scaling, containerizing, automating,
 
 **Deliverables:** [week-08/](week-08/)
 
+### Week 09 — Containers & Orchestration
+
+- Installed and configured Docker Desktop with WSL2.
+- Diagnosed and resolved Docker socket permission issues.
+- Containerized the existing PropertyLite Flask application using Python 3.12.
+- Built the Docker image and verified API endpoints locally.
+- Created an Amazon ECR repository and pushed the Docker image.
+- Provisioned 24 AWS resources using Terraform for the ECS deployment.
+- Configured VPC networking, security groups, IAM execution roles, ECS cluster, task definition, and Fargate service.
+- Successfully deployed and verified one running ECS Fargate task.
+- Tested live `/health` and `/properties` endpoints using curl.
+- Verified application logs and HTTP 200 responses through CloudWatch Logs.
+- Exported the ECS task definition as JSON.
+- Reviewed stopped-task diagnostics, ECS service events, and execution role permissions.
+- Completed Terraform infrastructure destruction and ECR repository cleanup.
+- Documented the implementation with 27 evidence screenshots.
+
+**Deliverables:** [week-09/](week-09/)
+
 ## 12-Week Journey
 
 | Week | Focus |
@@ -196,11 +215,22 @@ IDX-Exchange-AWS-Cloud/
     │   └── README.md
     └── debugging/
         └── README.md
-└── week-08/
+├── week-08/
+│   ├── main.tf
+│   ├── .gitignore
+│   ├── .terraform.lock.hcl
+│   └── README.md
+└── week-09/
+    ├── README.md
+    ├── Dockerfile
+    ├── app.py
+    ├── requirements.txt
+    ├── rets_property_sample.csv
     ├── main.tf
+    ├── task-definition.json
     ├── .gitignore
     ├── .terraform.lock.hcl
-    └── README.md
+    └── screenshots/
 ```
 
 *The repository structure highlights key deliverables. Additional scripts, screenshots, configuration files, and supporting documentation may also be present in individual weekly folders.*
@@ -220,11 +250,11 @@ The application has been used to explore traditional EC2 deployment, load balanc
 ## Current Status
 
 
-**Completed:** Weeks 00–08 documented lab work.
+**Completed:** Weeks 00–09 documented lab work.
 
-**Current focus:** Week 08 completed — Terraform & Infrastructure as Code. Successfully provisioned, validated, inspected, and destroyed AWS networking infrastructure using Terraform.
+**Current focus:** Week 09 completed — Containers & Orchestration. Successfully containerized PropertyLite, pushed the image to Amazon ECR, deployed to ECS Fargate using Terraform, verified live API endpoints, and completed AWS resource cleanup.
 
-**Upcoming:** Docker, ECS Fargate, CI/CD automation, monitoring, cost optimization, and the PropertyLite capstone.
+**Upcoming:** CI/CD automation with GitHub Actions and OIDC, CloudWatch monitoring, cost optimization, and the PropertyLite capstone.
 
 ## Security & Cost Management
 
