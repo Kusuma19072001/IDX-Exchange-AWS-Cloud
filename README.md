@@ -161,6 +161,22 @@ The program focuses on deploying, securing, scaling, containerizing, automating,
 
 **Deliverables:** [week-09/](week-09/)
 
+### Week 10 — CI/CD with GitHub Actions & OIDC
+
+- Provisioned ECS Fargate infrastructure using Terraform.
+- Configured GitHub Actions for automated application deployment.
+- Established secure AWS authentication using OIDC and temporary STS credentials.
+- Configured repository-specific IAM trust conditions.
+- Resolved GitHub PAT workflow permission errors.
+- Diagnosed and corrected an OIDC subject claim mismatch.
+- Automated Docker image builds and pushes to Amazon ECR.
+- Automated ECS Fargate service redeployment.
+- Verified successful workflow execution in 3 minutes and 16 seconds.
+- Validated the live PropertyLite API with version 1.1.
+- Removed temporary OIDC debugging from the final workflow.
+
+**Deliverables:** [week-10/](week-10/)
+
 ## 12-Week Journey
 
 | Week | Focus |
@@ -220,16 +236,31 @@ IDX-Exchange-AWS-Cloud/
 │   ├── .gitignore
 │   ├── .terraform.lock.hcl
 │   └── README.md
-└── week-09/
+├── week-09/
+│   ├── README.md
+│   ├── Dockerfile
+│   ├── app.py
+│   ├── requirements.txt
+│   ├── rets_property_sample.csv
+│   ├── main.tf
+│   ├── task-definition.json
+│   ├── .gitignore
+│   ├── .terraform.lock.hcl
+│   └── screenshots/
+└── week-10/
     ├── README.md
-    ├── Dockerfile
-    ├── app.py
-    ├── requirements.txt
-    ├── rets_property_sample.csv
-    ├── main.tf
-    ├── task-definition.json
-    ├── .gitignore
-    ├── .terraform.lock.hcl
+    ├── .github/
+    │   └── workflows/
+    │       └── deploy.yml
+    ├── propertylite/
+    │   ├── Dockerfile
+    │   ├── app.py
+    │   ├── requirements.txt
+    │   └── rets_property_sample.csv
+    ├── terraform/
+    │   ├── main.tf
+    │   ├── .gitignore
+    │   └── .terraform.lock.hcl
     └── screenshots/
 ```
 
@@ -245,16 +276,15 @@ The objective is to apply cloud engineering concepts to a consistent application
 
 **Deploy → Secure → Scale → Automate → Monitor → Operate**
 
-The application has been used to explore traditional EC2 deployment, load balancing, Auto Scaling, serverless APIs, DynamoDB integration, and event-driven messaging.
+The application has been used to explore traditional EC2 deployment, load balancing, Auto Scaling, serverless APIs, DynamoDB integration, event-driven messaging, Terraform infrastructure provisioning, Docker containerization, ECS Fargate orchestration, and automated CI/CD deployment using GitHub Actions and AWS OIDC.
 
 ## Current Status
 
+**Completed:** Weeks 00–09 documented lab work and Week 10 deployment implementation.
 
-**Completed:** Weeks 00–09 documented lab work.
+**Current focus:** Week 10 — CI/CD with GitHub Actions and AWS OIDC. Successfully automated PropertyLite deployment to Amazon ECS Fargate, resolved OIDC authentication issues, and verified the live API running version 1.1. Evidence organization and AWS resource cleanup are pending.
 
-**Current focus:** Week 09 completed — Containers & Orchestration. Successfully containerized PropertyLite, pushed the image to Amazon ECR, deployed to ECS Fargate using Terraform, verified live API endpoints, and completed AWS resource cleanup.
-
-**Upcoming:** CI/CD automation with GitHub Actions and OIDC, CloudWatch monitoring, cost optimization, and the PropertyLite capstone.
+**Upcoming:** CloudWatch monitoring, Well-Architected Framework, cost optimization, and the PropertyLite capstone.
 
 ## Security & Cost Management
 
