@@ -15,32 +15,6 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
-      - name: Debug OIDC claims
-        shell: bash
-        run: |
-          python3 - <<'PY'
-          import os
-          import json
-          import base64
-          import urllib.request
-
-          url = os.environ["ACTIONS_ID_TOKEN_REQUEST_URL"]
-          token = os.environ["ACTIONS_ID_TOKEN_REQUEST_TOKEN"]
-
-          request = urllib.request.Request(
-              url + "&audience=sts.amazonaws.com",
-              headers={"Authorization": "Bearer " + token}
-          )
-
-          response = json.load(urllib.request.urlopen(request))
-          payload = response["value"].split(".")[1]
-          claims = json.loads(base64.urlsafe_b64decode(
-              payload + "=" * (-len(payload) % 4)
-          ))
-
-          for key in ["iss", "aud", "sub", "repository", "ref"]:
-              print(f"{key}: {claims.get(key)}")
-          PY
       - name: Configure AWS credentials using OIDC
         uses: aws-actions/configure-aws-credentials@v4
         with:
