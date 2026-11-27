@@ -273,14 +273,31 @@ and live API verification once uploaded.
 
 ## 10. Cleanup
 
-After completing deployment verification and collecting
-evidence, Terraform-managed resources should be destroyed
-to prevent unnecessary AWS charges.
+After successful deployment verification, all Week 10
+lab resources were cleaned up to prevent unnecessary
+AWS charges.
 
-Separately managed ECR and IAM resources should be
-reviewed before removal.
+### Cleanup Activities
 
-Cleanup status: Pending.
+- Disabled the GitHub Actions deployment workflow.
+- Reviewed Terraform state and destroy plan.
+- Successfully destroyed 24 Terraform-managed resources.
+- Verified that Terraform state was empty.
+- Verified ECS cluster and service removal.
+- Verified training VPC removal.
+- Deleted the Amazon ECR repository and container images.
+- Verified CloudWatch log group removal.
+- Detached IAM deployment role policies.
+- Deleted the GitHub Actions deployment role.
+- Deleted the GitHub OIDC identity provider.
+- Performed final AWS CLI resource verification.
+
+**Cleanup status:** Completed and verified on November 27, 2026.
+
+The GitHub Actions workflow remains disabled because the
+deployment infrastructure has been removed. The workflow
+configuration and execution evidence are retained for
+documentation and future reference.
 
 ## 11. Key Learnings
 

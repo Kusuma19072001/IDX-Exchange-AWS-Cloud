@@ -280,11 +280,13 @@ The application has been used to explore traditional EC2 deployment, load balanc
 
 ## Current Status
 
-**Completed:** Weeks 00–09 documented lab work and Week 10 deployment implementation.
+**Completed:** Weeks 00–10 documented lab work.
 
-**Current focus:** Week 10 — CI/CD with GitHub Actions and AWS OIDC. Successfully automated PropertyLite deployment to Amazon ECS Fargate, resolved OIDC authentication issues, and verified the live API running version 1.1. Evidence organization and AWS resource cleanup are pending.
+**Current focus:** Week 10 completed — CI/CD with GitHub Actions & OIDC. Successfully implemented an automated deployment pipeline for PropertyLite using GitHub Actions, AWS OIDC authentication, Amazon ECR, and ECS Fargate. Resolved GitHub workflow permission and OIDC trust policy issues, verified the live application with version 1.1, and completed AWS resource cleanup.
 
-**Upcoming:** CloudWatch monitoring, Well-Architected Framework, cost optimization, and the PropertyLite capstone.
+**Cleanup status:** All 24 Terraform-managed resources were destroyed. The ECR repository, IAM deployment role, and GitHub OIDC identity provider were deleted. Final AWS CLI verification was completed, and the deployment workflow remains disabled.
+
+**Upcoming:** Week 11 — CloudWatch Monitoring, AWS Well-Architected Framework, and Cost Optimization, followed by the Week 12 PropertyLite Capstone.
 
 ## Security & Cost Management
 
