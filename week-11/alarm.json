@@ -1,0 +1,27 @@
+{
+  "AlarmName": "high-cpu-property-api",
+  "AlarmDescription": "PropertyLite high CPU utilization alert",
+  "Namespace": "AWS/ECS",
+  "MetricName": "CPUUtilization",
+  "Dimensions": [
+    {
+      "Name": "ServiceName",
+      "Value": "property-api-service"
+    },
+    {
+      "Name": "ClusterName",
+      "Value": "training-cluster"
+    }
+  ],
+  "Statistic": "Average",
+  "Period": 60,
+  "EvaluationPeriods": 2,
+  "DatapointsToAlarm": 2,
+  "Threshold": 70,
+  "ComparisonOperator": "GreaterThanThreshold",
+  "TreatMissingData": "missing",
+  "ActionsEnabled": true,
+  "AlarmActions": [
+    "arn:aws:sns:us-east-1:211391213806:training-alerts"
+  ]
+}

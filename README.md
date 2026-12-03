@@ -301,3 +301,24 @@ The application has been used to explore traditional EC2 deployment, load balanc
 ---
 
 This repository will be updated at the end of each week with completed work, documentation, configuration examples, and relevant evidence.
+
+### Week 11 — Monitoring, Observability & Cost Optimization
+
+- Redeployed PropertyLite on ECS Fargate using Terraform.
+- Provisioned 24 infrastructure resources without a NAT Gateway.
+- Built and pushed the Docker image to Amazon ECR.
+- Verified application endpoints and CloudWatch application logs.
+- Created a CloudWatch dashboard to monitor ECS CPU utilization.
+- Configured and tested a high CPU utilization alarm.
+- Performed application load testing, reaching nearly 100% CPU utilization.
+- Verified alarm state transitions from OK to ALARM and back to OK.
+- Analyzed AWS service costs using AWS Cost Explorer.
+- Investigated Trusted Advisor cost optimization checks and support plan limitations.
+- Identified retained RDS backup storage as a potential cost optimization opportunity.
+- Documented findings and cost optimization recommendations.
+- Completed a review against the six AWS Well-Architected pillars.
+- Successfully destroyed all 24 Terraform-managed resources.
+- Verified cleanup of CloudWatch, SNS, and ECR resources.
+
+**Deliverables:** [week-11/](week-11/)
+
