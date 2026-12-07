@@ -177,6 +177,26 @@ The program focuses on deploying, securing, scaling, containerizing, automating,
 
 **Deliverables:** [week-10/](week-10/)
 
+### Week 11 — Monitoring, Observability & Cost Optimization
+
+- Redeployed PropertyLite on ECS Fargate using Terraform.
+- Provisioned 24 infrastructure resources without a NAT Gateway.
+- Built and pushed the Docker image to Amazon ECR.
+- Verified application endpoints and CloudWatch application logs.
+- Created a CloudWatch dashboard to monitor ECS CPU utilization.
+- Configured and tested a high CPU utilization alarm.
+- Performed application load testing, reaching nearly 100% CPU utilization.
+- Verified alarm state transitions from OK to ALARM and back to OK.
+- Analyzed AWS service costs using AWS Cost Explorer.
+- Investigated Trusted Advisor cost optimization checks and support plan limitations.
+- Identified retained RDS backup storage as a potential cost optimization opportunity.
+- Documented findings and cost optimization recommendations.
+- Completed a review against the six AWS Well-Architected pillars.
+- Successfully destroyed all 24 Terraform-managed resources.
+- Verified cleanup of CloudWatch, SNS, and ECR resources.
+
+**Deliverables:** [week-11/](week-11/)
+
 ## 12-Week Journey
 
 | Week | Focus |
@@ -219,18 +239,18 @@ IDX-Exchange-AWS-Cloud/
 │   └── vpc-diagram.png
 ├── week-06/
 │   └── load-test-report.md
-└── week-07/
-    ├── README.md
-    ├── curl-collection.md
-    ├── lambda/
-    │   └── lambda_function.py
-    ├── postman/
-    │   └── README.md
-    ├── screenshots/
-    ├── sqs/
-    │   └── README.md
-    └── debugging/
-        └── README.md
+├── week-07/
+│   ├── README.md
+│   ├── curl-collection.md
+│   ├── lambda/
+│   │   └── lambda_function.py
+│   ├── postman/
+│   │   └── README.md
+│   ├── screenshots/
+│   ├── sqs/
+│   │   └── README.md
+│   └── debugging/
+│       └── README.md
 ├── week-08/
 │   ├── main.tf
 │   ├── .gitignore
@@ -247,20 +267,28 @@ IDX-Exchange-AWS-Cloud/
 │   ├── .gitignore
 │   ├── .terraform.lock.hcl
 │   └── screenshots/
-└── week-10/
+├── week-10/
+│   ├── README.md
+│   ├── .github/
+│   │   └── workflows/
+│   │       └── deploy.yml
+│   ├── propertylite/
+│   │   ├── Dockerfile
+│   │   ├── app.py
+│   │   ├── requirements.txt
+│   │   └── rets_property_sample.csv
+│   ├── terraform/
+│   │   ├── main.tf
+│   │   ├── .gitignore
+│   │   └── .terraform.lock.hcl
+│   └── screenshots/
+└── week-11/
     ├── README.md
-    ├── .github/
-    │   └── workflows/
-    │       └── deploy.yml
-    ├── propertylite/
-    │   ├── Dockerfile
-    │   ├── app.py
-    │   ├── requirements.txt
-    │   └── rets_property_sample.csv
+    ├── dashboard.json
+    ├── alarm.json
+    ├── cost-optimization-report.md
+    ├── well-architected-review.md
     ├── terraform/
-    │   ├── main.tf
-    │   ├── .gitignore
-    │   └── .terraform.lock.hcl
     └── screenshots/
 ```
 
@@ -276,20 +304,19 @@ The objective is to apply cloud engineering concepts to a consistent application
 
 **Deploy → Secure → Scale → Automate → Monitor → Operate**
 
-The application has been used to explore traditional EC2 deployment, load balancing, Auto Scaling, serverless APIs, DynamoDB integration, event-driven messaging, Terraform infrastructure provisioning, Docker containerization, ECS Fargate orchestration, and automated CI/CD deployment using GitHub Actions and AWS OIDC.
+The application has been used to explore traditional EC2 deployment, load balancing, Auto Scaling, serverless APIs, DynamoDB integration, event-driven messaging, Terraform infrastructure provisioning, Docker containerization, ECS Fargate orchestration, automated CI/CD deployment using GitHub Actions and AWS OIDC, CloudWatch monitoring, SNS notifications, and cost optimization.
 
 ## Current Status
 
-**Completed:** Weeks 00–10 documented lab work.
+**Completed:** Weeks 00–11 lab work.
 
-**Current focus:** Week 10 completed — CI/CD with GitHub Actions & OIDC. Successfully implemented an automated deployment pipeline for PropertyLite using GitHub Actions, AWS OIDC authentication, Amazon ECR, and ECS Fargate. Resolved GitHub workflow permission and OIDC trust policy issues, verified the live application with version 1.1, and completed AWS resource cleanup.
+**Current focus:** Week 11 completed — Monitoring, Observability & Cost Optimization. Verified ECS application metrics and logs, CloudWatch alarm triggering and recovery, reviewed AWS costs, and assessed the six AWS Well-Architected pillars.
 
-**Cleanup status:** All 24 Terraform-managed resources were destroyed. The ECR repository, IAM deployment role, and GitHub OIDC identity provider were deleted. Final AWS CLI verification was completed, and the deployment workflow remains disabled.
+**Cleanup status:** All 24 Week 11 Terraform-managed resources were destroyed. Temporary CloudWatch dashboard and alarm, SNS topic, and ECR repository were removed. Previously retained resources, including the training VPC and RDS snapshot, remain separate from Week 11 cleanup.
 
-**Upcoming:** Week 11 — CloudWatch Monitoring, AWS Well-Architected Framework, and Cost Optimization, followed by the Week 12 PropertyLite Capstone.
+**Upcoming:** Week 12 — PropertyLite Capstone.
 
 ## Security & Cost Management
-
 
 - Never commit credentials, access keys, passwords, private keys, or unredacted property datasets to GitHub.
 - Apply least-privilege IAM permissions and restrict inbound network access.
@@ -301,24 +328,3 @@ The application has been used to explore traditional EC2 deployment, load balanc
 ---
 
 This repository will be updated at the end of each week with completed work, documentation, configuration examples, and relevant evidence.
-
-### Week 11 — Monitoring, Observability & Cost Optimization
-
-- Redeployed PropertyLite on ECS Fargate using Terraform.
-- Provisioned 24 infrastructure resources without a NAT Gateway.
-- Built and pushed the Docker image to Amazon ECR.
-- Verified application endpoints and CloudWatch application logs.
-- Created a CloudWatch dashboard to monitor ECS CPU utilization.
-- Configured and tested a high CPU utilization alarm.
-- Performed application load testing, reaching nearly 100% CPU utilization.
-- Verified alarm state transitions from OK to ALARM and back to OK.
-- Analyzed AWS service costs using AWS Cost Explorer.
-- Investigated Trusted Advisor cost optimization checks and support plan limitations.
-- Identified retained RDS backup storage as a potential cost optimization opportunity.
-- Documented findings and cost optimization recommendations.
-- Completed a review against the six AWS Well-Architected pillars.
-- Successfully destroyed all 24 Terraform-managed resources.
-- Verified cleanup of CloudWatch, SNS, and ECR resources.
-
-**Deliverables:** [week-11/](week-11/)
-
