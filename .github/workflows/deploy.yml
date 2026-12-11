@@ -1,53 +1,93 @@
-name: Deploy PropertyLite to ECS
+name: PropertyLite Capstone CI/CD
 
 on:
   push:
     branches: [main]
+    paths:
+      - 'week-12/app/**'
+      - 'week-12/scripts/deploy_blue_green.sh'
+      - '.github/workflows/deploy.yml'
+
+permissions:
+  id-token: write
+  contents: read
+
+concurrency:
+  group: propertylite-capstone-production
+  cancel-in-progress: false
 
 jobs:
   deploy:
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
+    timeout-minutes: 40
 
-    permissions:
-      id-token: write
-      contents: read
+    env:
+      AWS_REGION: ${{ vars.AWS_REGION }}
+      ECR_REPOSITORY_URL: ${{ vars.ECR_REPOSITORY_URL }}
+      LISTENER_ARN: ${{ vars.LISTENER_ARN }}
+      CANDIDATE_LISTENER_ARN: ${{ vars.CANDIDATE_LISTENER_ARN }}
+      BLUE_TG: ${{ vars.BLUE_TG }}
+      GREEN_TG: ${{ vars.GREEN_TG }}
+      APP_URL: ${{ vars.APP_URL }}
+      CANDIDATE_URL: ${{ vars.CANDIDATE_URL }}
 
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
+
       - name: Configure AWS credentials using OIDC
         uses: aws-actions/configure-aws-credentials@v4
         with:
-          role-to-assume: arn:aws:iam::211391213806:role/github-actions-deploy-role
-          aws-region: us-east-1
+          role-to-assume: ${{ vars.AWS_ROLE_ARN }}
+          aws-region: ${{ vars.AWS_REGION }}
 
       - name: Verify AWS identity
         run: aws sts get-caller-identity
 
+      - name: Validate deployment script
+        run: |
+          jq --version
+          bash -n week-12/scripts/deploy_blue_green.sh
+
       - name: Login to Amazon ECR
-        run: |
-          aws ecr get-login-password --region us-east-1 | \
-          docker login --username AWS --password-stdin \
-          211391213806.dkr.ecr.us-east-1.amazonaws.com
+        uses: aws-actions/amazon-ecr-login@v2
 
-      - name: Build and push Docker image
+      - name: Build and publish Docker image
         run: |
-          cd week-10/propertylite
-          docker build -t property-api:latest .
-          docker tag property-api:latest 211391213806.dkr.ecr.us-east-1.amazonaws.com/property-api:latest
-          docker push 211391213806.dkr.ecr.us-east-1.amazonaws.com/property-api:latest
+          IMAGE_TAG="${GITHUB_SHA}-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}"
+          IMAGE_URI="${ECR_REPOSITORY_URL}:${IMAGE_TAG}"
 
-      - name: Deploy updated image to ECS
-        run: |
-          aws ecs update-service \
-            --cluster training-cluster \
-            --service property-api-service \
-            --force-new-deployment \
-            --region us-east-1
+          docker build \
+            --platform linux/amd64 \
+            -t "$IMAGE_URI" \
+            week-12/app
 
-      - name: Wait for ECS deployment
+          docker push "$IMAGE_URI"
+
+          echo "IMAGE_URI=$IMAGE_URI" >> "$GITHUB_ENV"
+
+      - name: Retrieve expected application version
         run: |
-          aws ecs wait services-stable \
-            --cluster training-cluster \
-            --services property-api-service \
-            --region us-east-1
+          VERSION=$(python3 - <<'PY'
+          import re
+          from pathlib import Path
+          source = Path("week-12/app/app.py").read_text()
+          match = re.search(r'"version"\s*:\s*"([^"]+)"', source)
+          assert match, "Application version not found"
+          print(match.group(1))
+          PY
+          )
+
+          echo "EXPECTED_VERSION=$VERSION" >> "$GITHUB_ENV"
+
+      - name: Execute blue-green deployment
+        run: bash week-12/scripts/deploy_blue_green.sh
+
+      - name: Verify live application
+        run: |
+          curl -fsS --max-time 20 "$APP_URL/health" |
+          jq -e --arg version "$EXPECTED_VERSION" \
+            '.status == "ok" and .version == $version'
+
+          echo "Production deployment verified."
