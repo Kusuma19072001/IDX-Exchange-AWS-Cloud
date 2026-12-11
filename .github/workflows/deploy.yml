@@ -91,3 +91,5 @@ jobs:
             '.status == "ok" and .version == $version'
 
           echo "Production deployment verified."
+
+# Trigger initial capstone CI/CD deployment.
