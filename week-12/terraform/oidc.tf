@@ -30,7 +30,7 @@ data "aws_iam_policy_document" "github_trust" {
       test     = "StringEquals"
       variable = "token.actions.githubusercontent.com:sub"
       values = [
-        "repo:Kusuma19072001/IDX-Exchange-AWS-Cloud:ref:refs/heads/main"
+        "repo:Kusuma19072001@212929507/IDX-Exchange-AWS-Cloud@1375070828:ref:refs/heads/main"
       ]
     }
   }
