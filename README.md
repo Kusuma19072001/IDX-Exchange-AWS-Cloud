@@ -282,13 +282,21 @@ IDX-Exchange-AWS-Cloud/
 │   │   ├── .gitignore
 │   │   └── .terraform.lock.hcl
 │   └── screenshots/
-└── week-11/
+├── week-11/
+│   ├── README.md
+│   ├── dashboard.json
+│   ├── alarm.json
+│   ├── cost-optimization-report.md
+│   ├── well-architected-review.md
+│   ├── terraform/
+│   └── screenshots/
+└── week-12/
     ├── README.md
-    ├── dashboard.json
-    ├── alarm.json
-    ├── cost-optimization-report.md
-    ├── well-architected-review.md
+    ├── app/
+    ├── architecture/
     ├── terraform/
+    ├── scripts/
+    ├── documentation/
     └── screenshots/
 ```
 
@@ -308,13 +316,38 @@ The application has been used to explore traditional EC2 deployment, load balanc
 
 ## Current Status
 
-**Completed:** Weeks 00–11 lab work.
+**Completed:** Weeks 00–12 technical implementation.
 
-**Current focus:** Week 11 completed — Monitoring, Observability & Cost Optimization. Verified ECS application metrics and logs, CloudWatch alarm triggering and recovery, reviewed AWS costs, and assessed the six AWS Well-Architected pillars.
+**Final Capstone:** PropertyLite AWS Cloud Engineering.
 
-**Cleanup status:** All 24 Week 11 Terraform-managed resources were destroyed. Temporary CloudWatch dashboard and alarm, SNS topic, and ECR repository were removed. Previously retained resources, including the training VPC and RDS snapshot, remain separate from Week 11 cleanup.
+The final capstone integrates infrastructure automation,
+container orchestration, secure CI/CD, database integration,
+blue/green deployment, observability, resilience testing,
+and infrastructure lifecycle management.
 
-**Upcoming:** Week 12 — PropertyLite Capstone.
+### Week 12 Highlights
+
+- Provisioned AWS infrastructure using Terraform.
+- Deployed PropertyLite using ECS Fargate behind an ALB.
+- Implemented a multi-AZ VPC with public and private subnets.
+- Migrated CSV-based application storage to DynamoDB.
+- Automated deployments using GitHub Actions and AWS OIDC.
+- Verified blue/green traffic switching and manual rollback.
+- Configured CloudWatch monitoring, alarms, and SNS.
+- Measured ECS task recovery in 68 seconds.
+- Recorded 203 successful availability probes with no failures.
+- Verified data consistency following controlled task failure.
+- Successfully demonstrated infrastructure destruction and rebuilding.
+- Destroyed all 49 final Terraform-managed capstone resources.
+
+**Cleanup status:** Capstone infrastructure removed.
+Terraform state is empty. The original Properties DynamoDB
+table remains preserved. GitHub Actions deployment is disabled.
+
+**Capstone documentation:** [Week 12 README](week-12/README.md)
+
+**Final submission:** Documentation and assessment activities
+are being finalized.
 
 ## Security & Cost Management
 

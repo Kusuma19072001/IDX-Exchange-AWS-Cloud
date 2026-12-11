@@ -1,0 +1,20 @@
+[
+  {
+    "L_City": "Sacramento",
+    "L_ListingID": "DEMO-001",
+    "L_Status": "Active",
+    "L_SystemPrice": "450000"
+  },
+  {
+    "L_City": "Fresno",
+    "L_ListingID": "DEMO-002",
+    "L_Status": "Active",
+    "L_SystemPrice": "395000"
+  },
+  {
+    "L_City": "Sacramento",
+    "L_ListingID": "DEMO-003",
+    "L_Status": "Pending",
+    "L_SystemPrice": "299000"
+  }
+]

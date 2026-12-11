@@ -1,0 +1,4 @@
+Total requests: 203
+Successful requests: 203
+Failed requests: 0
+Observed availability: 100.00%

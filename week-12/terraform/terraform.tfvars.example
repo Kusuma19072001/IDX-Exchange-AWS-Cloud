@@ -1,0 +1,27 @@
+# AWS Region
+aws_region = "us-east-1"
+
+# Resource Naming
+project_name = "propertylite-capstone"
+
+# Network Configuration
+vpc_cidr = "10.1.0.0/16"
+
+availability_zones = [
+  "us-east-1a",
+  "us-east-1b"
+]
+
+# Application Configuration
+container_port = 8080
+image_tag      = "bootstrap-v1"
+
+# ECS Service Configuration
+# Keep both services stopped during initial provisioning.
+# Activate Blue after publishing the image and migrating data.
+blue_desired_count  = 0
+green_desired_count = 0
+
+# CloudWatch SNS Notifications
+# Replace with your own email address.
+alert_email = "your-email@example.com"
