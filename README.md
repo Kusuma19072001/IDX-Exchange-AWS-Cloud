@@ -197,6 +197,44 @@ The program focuses on deploying, securing, scaling, containerizing, automating,
 
 **Deliverables:** [week-11/](week-11/)
 
+### Week 12 — Final Capstone: Production-Oriented AWS Architecture
+
+- Consolidated previous weekly implementations into a complete PropertyLite cloud architecture.
+- Provisioned a two-AZ VPC with public/private subnets, NAT Gateway and Application Load Balancer using Terraform.
+- Deployed containerized Flask APIs on private Amazon ECS Fargate services using Amazon ECR.
+- Replaced CSV-based storage with DynamoDB-backed API integration and sanitized property records.
+- Implemented main-only CI/CD using GitHub Actions and AWS OIDC authentication.
+- Verified blue/green traffic switching and manual deployment rollback.
+- Conducted an ECS task failure and recovery drill.
+- Configured CloudWatch dashboards, alarms, application logs and SNS notifications.
+- Verified infrastructure destruction, rebuild and final resource cleanup.
+
+**Measured Results:**
+
+| Metric | Result |
+|--------|--------|
+| ECS infrastructure recovery time | 68 seconds |
+| Successful availability probes | 203/203 |
+| Observed availability during test | 100% |
+| Observed data loss during task failure | None |
+| Sanitized property records | 3 |
+| Resources destroyed during final cleanup | 49 |
+
+**Deliverables:**
+
+- [Week 12 Capstone Documentation](week-12/README.md)
+- [Architecture Design](week-12/architecture/architecture.md)
+- [Architecture Diagram](week-12/architecture/architecture-diagram.md)
+- [Terraform Infrastructure](week-12/terraform/)
+- [PropertyLite Application](week-12/app/)
+- [Deployment and Migration Scripts](week-12/scripts/)
+- [Disaster Recovery Report](week-12/documentation/disaster-recovery.md)
+- [Implementation Evidence](week-12/screenshots/)
+
+**Status:** Implementation completed, tested, rebuilt and decommissioned.
+
+---
+
 ## 12-Week Journey
 
 | Week | Focus |

@@ -51,4 +51,26 @@ flowchart TD
     TF[Terraform] -. Infrastructure .-> AWS
 ```
 
-Status: Proposed architecture pending implementation.
+## Implementation Status
+
+**Completed, tested, rebuilt and decommissioned.**
+
+This diagram represents the implemented Week 12
+PropertyLite capstone architecture.
+
+- ECS Fargate services deployed across two Availability Zones.
+- DynamoDB-backed application successfully verified.
+- GitHub Actions CI/CD and blue/green traffic switching tested.
+- Manual deployment rollback verified.
+- ECS task recovery completed in 68 seconds.
+- All 203 availability probes returned HTTP 200.
+- No data loss observed during the task failure test.
+- Infrastructure destruction and rebuild verified.
+- Final cleanup removed 49 Terraform-managed resources.
+
+The infrastructure is no longer running.
+The GitHub Actions deployment workflow is disabled.
+
+**Design limitation:** A single NAT Gateway was used
+to reduce training costs. The resilience test simulated
+an ECS task failure, not a complete Availability Zone outage.

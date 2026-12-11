@@ -441,13 +441,61 @@ and do not constitute a complete account-wide billing audit.
 
 ## Evidence and Deliverables
 
-Supporting evidence includes architecture documentation,
-Terraform configurations, application source code,
-deployment automation, disaster recovery measurements,
-monitoring results, and infrastructure cleanup verification.
+### Project Documentation
 
-Screenshots are maintained in the screenshots directory
-when included in the repository.
+| Deliverable | Link |
+|-------------|------|
+| Architecture design | [Architecture Documentation](architecture/architecture.md) |
+| Architecture diagram | [AWS Architecture Diagram](architecture/architecture-diagram.md) |
+| Infrastructure as Code | [Terraform Configuration](terraform/) |
+| Application source code | [PropertyLite Application](app/) |
+| Deployment automation | [Blue/Green Deployment Script](scripts/deploy_blue_green.sh) |
+| Data migration | [DynamoDB Migration Script](scripts/migrate_properties.py) |
+| CI/CD workflow | [GitHub Actions Workflow](../.github/workflows/deploy.yml) |
+| Disaster recovery report | [Recovery Documentation](documentation/disaster-recovery.md) |
+| Availability measurements | [Availability Summary](documentation/dr-availability-summary.txt) |
+| Recovery time | [Recovery Measurement](documentation/dr-recovery-seconds.txt) |
+| Provisioned resources | [Infrastructure Inventory](documentation/deployed-resources.txt) |
+
+### Implementation Evidence
+
+The following 25 screenshots document the major
+implementation, deployment, testing and cleanup milestones.
+
+| Category | Evidence |
+|----------|----------|
+| Architecture | [05 - Architecture Documentation](screenshots/05_Capstone_Architecture_Documentation.png) |
+| Application | [06 - DynamoDB Integration](screenshots/06_PropertyLite_DynamoDB_Integration.png) |
+| Terraform | [31 - Final Infrastructure Plan](screenshots/31_Final_Saved_Terraform_Plan.png) |
+| Terraform | [32 - Infrastructure Apply](screenshots/32_Terraform_Apply_Success.png) |
+| Networking | [34 - VPC and NAT Gateway](screenshots/34_VPC_and_NAT_Gateway_Verification.png) |
+| Database | [40 - Data Migration Verification](screenshots/40_DynamoDB_Migration_and_Record_Verification.png) |
+| Containers | [44 - ECR Container Image](screenshots/44_ECR_Container_Image_Verification.png) |
+| Containers | [45 - ECS Running Tasks](screenshots/45_ECS_Blue_Service_Running_Tasks.png) |
+| Load Balancing | [46 - Healthy ALB Targets](screenshots/46_ALB_Blue_Target_Group_Healthy.png) |
+| API Testing | [48 - Live DynamoDB API Response](screenshots/48_Live_DynamoDB_Properties_API_Response.png) |
+| API Testing | [50 - Invalid Property Error Handling](screenshots/50_API_Invalid_Property_Error_Handling.png) |
+| CI/CD | [73 - GitHub Actions Success](screenshots/73_GitHub_Actions_CICD_Success.png) |
+| Blue/Green | [74 - Production Traffic Cutover](screenshots/74_Blue_Green_Production_Traffic_Cutover.png) |
+| Blue/Green | [75 - Manual Rollback Verification](screenshots/75_Blue_Green_Rollback_Verification.png) |
+| Resilience | [78 - ECS Task Recovery Time](screenshots/78_ECS_Task_Failure_and_Recovery_Time.png) |
+| Resilience | [79 - Recovery and Data Consistency](screenshots/79_Disaster_Recovery_and_Data_Consistency_Verification.png) |
+| Resilience | [80 - Availability Metrics](screenshots/80_Disaster_Recovery_Availability_Metrics.png) |
+| Observability | [81 - CloudWatch Dashboard](screenshots/81_Final_CloudWatch_Monitoring_Dashboard.png) |
+| Cost Management | [83 - Cost Explorer Review](screenshots/83_Final_AWS_Cost_Explorer_Review.png) |
+| Lifecycle | [84 - Terraform Destroy Plan](screenshots/84_Final_Terraform_Destroy_Plan.png) |
+| Lifecycle | [85 - Initial Infrastructure Destruction](screenshots/85_Terraform_Capstone_Destroy_Success.png) |
+| Reproducibility | [86 - Infrastructure Rebuild](screenshots/86_Terraform_Infrastructure_Rebuild_Success.png) |
+| Reproducibility | [87 - Rebuilt Application Verification](screenshots/87_Rebuilt_Application_Verification.png) |
+| Cleanup | [88 - Final Terraform Destruction](screenshots/88_Final_Terraform_Destroy_Success.png) |
+| Cleanup | [89 - AWS Resource Cleanup Verification](screenshots/89_Final_AWS_Resource_Cleanup_Verification.png) |
+
+[Browse all implementation screenshots](screenshots/)
+
+The evidence represents historical deployment and
+testing results. The capstone infrastructure has
+been decommissioned and the deployment workflow
+remains disabled.
 
 ## Future Production Improvements
 
